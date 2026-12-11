@@ -96,4 +96,4 @@ The default font is **Geist** (and **Geist Mono** for IDs, logs, and timestamps)
 
 This repo adapts ideas and values from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0, so this repo also uses **CC BY 4.0**. Keep that credit in copies and adaptations. Details are in `NOTICE.md`.
 
-**The images in `references/refs/` are other designers' work** and are not covered by the repo license. Before you make the repo public, replace them with your own or properly licensed images, or credit the creators and ask for permission.
+**The screens in `references/refs/`** are mock screens made for this repo, with invented data and fictional products. They ship under the repo license (CC BY 4.0). If you swap in a real screenshot, record its source and its license beside the file, because it keeps its own rights.
