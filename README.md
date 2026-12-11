@@ -1,6 +1,6 @@
-# dashboard-design
+# Mokuton-dash
 
-A Claude skill that helps you build, rework, and critique dashboard UI so it looks designed on purpose, not like AI template output.
+Is Agent skill that helps you build, rework, and critique dashboard UI so it looks designed on purpose, not like AI template output.
 
 ## The problem it solves
 
