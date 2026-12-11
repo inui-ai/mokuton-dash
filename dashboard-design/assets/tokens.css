@@ -1,0 +1,195 @@
+/*
+  Starter tokens for dashboard UIs.
+  A structure, not a look. Replace the accent, the type and (if the world
+  calls for it) the neutral tint before using.
+
+  Values follow references/tokens.md. Neutral ramp: graphite.
+  Dark is the default here; light is provided and switches with
+  prefers-color-scheme or data-theme="light" | "dark" on <html>.
+
+  Font: add this to <head> before the stylesheet (Google Fonts, variable weight):
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+
+  Use the variables below instead of per-element classes such as
+  .geist-<uniquifier>. The fallback stack keeps the layout stable if the
+  font fails to load.
+
+  Neutral values adapted from unslop by Damir Sokolovsky (@heydamir),
+  CC BY 4.0. Changes made.
+*/
+
+:root {
+  /* Dark graphite */
+  --surface-deep:   #0f0f10;  /* sidebar */
+  --surface-page:   #141415;
+  --surface-card:   #19191b;
+  --surface-raised: #232325;  /* active row, input */
+
+  --text-strong:    #ededed;  /* primary */
+  --text:           #a1a1a6;  /* secondary */
+  --text-muted:     #85858b;  /* meta, icons */
+
+  --line:           color-mix(in srgb, var(--text-strong) 8%, transparent);
+  --line-strong:    color-mix(in srgb, var(--text-strong) 16%, transparent);
+
+  /* Accent: selection, primary action, the one key figure, the one highlighted bar.
+     Replace with the brand color or one taken from the product's world. */
+  --accent:         #f08a3c;
+  --accent-strong:  #f5a15f;
+  --accent-soft:    color-mix(in srgb, var(--accent) 16%, transparent);
+  --on-accent:      #1a1008;   /* check 4.5:1 against --accent */
+
+  /* Status: carries meaning only. Never use as decoration or as a chart series. */
+  --good:           #4cc38a;
+  --warn:           #e0a43a;
+  --critical:       #e5484d;
+  --info:           #6ba3f0;
+
+  /* Chart: one focus color, neutral steps for context, light grid */
+  --chart-focus:    var(--accent);
+  --chart-context:  #3a3a3e;
+  --chart-grid:     color-mix(in srgb, var(--text-strong) 7%, transparent);
+
+  /* Entity colors: a small separate set that identifies things (a coin,
+     a category, a metric). Each color means one thing everywhere. */
+  --entity-1: #6ba3f0;
+  --entity-2: #4cc38a;
+  --entity-3: #c58af0;
+  --entity-4: #e0a43a;
+  --entity-5: #e87aa8;
+
+  /* Type: Geist is the house font. Load it in <head> (see the comment at the
+     top of this file). Keep the roles; swap the family only for a real brand font. */
+  --font-ui:   "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; /* IDs, timestamps */
+
+  --text-xs:   0.75rem;   /* 12 meta, axis ticks */
+  --text-sm:   0.8125rem; /* 13 captions */
+  --text-base: 0.875rem;  /* 14 body, table cells, nav */
+  --text-lg:   1.25rem;   /* 20 panel titles */
+  --text-xl:   1.75rem;   /* 28 card figures, page title */
+  --text-hero: 2.75rem;   /* 44 one hero figure per screen */
+
+  /* Spacing: 4px grid */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-7: 32px; --s-8: 40px; --s-9: 48px; --s-10: 64px;
+
+  /* Radius: few, with nested math (inner = outer - padding, min 4) */
+  --radius-tag:     6px;
+  --radius-control: 8px;
+  --radius-card:    14px;
+  --radius-panel:   18px;
+
+  /* Control heights */
+  --h-compact: 32px;
+  --h-default: 36px;
+  --h-touch:   44px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-menu: 200ms;
+  --dur-enter: 400ms;
+
+  --content-max: 1520px;
+  color-scheme: dark;
+}
+
+/* Light graphite */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --surface-deep:   #f4f4f5;
+    --surface-page:   #fafafa;
+    --surface-card:   #ffffff;
+    --surface-raised: #f4f4f5;
+
+    --text-strong:    #171717;
+    --text:           #525252;
+    --text-muted:     #737373;
+
+    --accent:         #c2570c;
+    --accent-strong:  #9a4309;
+    --on-accent:      #ffffff;
+
+    --good:           #16a34a;
+    --warn:           #a16207;
+    --critical:       #dc2626;
+    --info:           #2563eb;
+
+    --chart-context:  #c9c9cf;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --surface-deep:   #f4f4f5;
+  --surface-page:   #fafafa;
+  --surface-card:   #ffffff;
+  --surface-raised: #f4f4f5;
+  --text-strong:    #171717;
+  --text:           #525252;
+  --text-muted:     #737373;
+  --accent:         #c2570c;
+  --accent-strong:  #9a4309;
+  --on-accent:      #ffffff;
+  --good:           #16a34a;
+  --warn:           #a16207;
+  --critical:       #dc2626;
+  --info:           #2563eb;
+  --chart-context:  #c9c9cf;
+  color-scheme: light;
+}
+
+/* Base */
+html { background: var(--surface-page); color: var(--text); }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+/* Geist Mono only for IDs, timestamps, logs */
+code, kbd, .mono { font-family: var(--font-mono); font-optical-sizing: auto; }
+
+/* Surfaces: a step plus a hairline, no shadows on dark */
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+/* Numbers are numbers: tabular, aligned, never wrapping */
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+td.num, th.num { text-align: right; }
+
+/* Muted metadata: counts, timestamps, tickers */
+.meta { color: var(--text-muted); font-size: var(--text-xs); }
+
+/* Keycap */
+kbd {
+  font: inherit; font-size: var(--text-xs); color: var(--text-muted);
+  padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line-strong);
+}
+
+/* Keyboard focus is always visible */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Motion only when the person has not asked for less */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
