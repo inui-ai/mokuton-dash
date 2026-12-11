@@ -1,99 +1,99 @@
 # dashboard-design
 
-Skill untuk Claude yang membantu membuat, merombak, dan mengkritik UI dashboard supaya terlihat dirancang dengan sengaja, bukan hasil template AI.
+A Claude skill that helps you build, rework, and critique dashboard UI so it looks designed on purpose, not like AI template output.
 
-## Masalah yang diselesaikan
+## The problem it solves
 
-Dashboard buatan AI biasanya mirip semua: empat kartu statistik sama besar di atas, grafik area dengan gradien dan glow, donut tiga irisan, sidebar "Dashboard / Analytics / Reports / Settings", data contoh "John Doe" dan angka bulat, plus sapaan "Welcome back 👋". Rapi, tapi tidak membantu orang mengambil keputusan.
+AI-built dashboards all look the same: four equal stat cards at the top, an area chart with a gradient and glow, a three-slice donut, a "Dashboard / Analytics / Reports / Settings" sidebar, sample data like "John Doe" with round numbers, and a "Welcome back 👋" greeting. Tidy, but it does not help anyone make a decision.
 
-Skill ini mengubah cara Claude bekerja:
+This skill changes how Claude works:
 
-1. **Mulai dari pengguna dan keputusan**, bukan dari komponen: siapa yang buka, pertanyaan utamanya apa, setelah itu dia ngapain.
-2. **Direction dari produknya**: karakter, dunia, momen, dan satu detail khas (signature), lalu dicek ke daftar anti-slop sebelum menulis kode.
-3. **Chrome tenang, satu atau dua momen kaya**: kartu pembayaran, folder, ilustrasi, grafik yang digambar dengan teliti. Sisanya netral.
-4. **Bentuk mengikuti data**: ring, dot grid, ticker, baris berperingkat, bukan satu bentuk kartu untuk semua.
-5. **Angka selalu punya pembanding dan periode**, grafik dipilih dari pertanyaan.
-6. **Data contoh yang masuk akal** untuk domainnya, termasuk yang jelek.
-7. **State lengkap**: loading, kosong, error, data basi, tanpa akses.
-8. **Redesign berurutan**: audit, lalu 9 tahap (spasi, warna, ikon, copy, tipe, layout, detail, momen, motion).
-9. **9 gambar referensi** di dalam skill, dengan catatan apa yang diambil dan apa yang ditinggalkan.
+1. **Start from the user and the decision**, not from components: who opens it, what their main question is, what they do next.
+2. **Direction from the product**: character, world, moments, and one signature detail, then check it against the anti-slop list before writing code.
+3. **Calm chrome, one or two rich moments**: a payment card, folders, an illustration, a carefully drawn chart. Everything else stays neutral.
+4. **Shape follows data**: rings, dot grids, tickers, ranked rows, not one card shape for everything.
+5. **Numbers always have a comparison and a period**, and charts are chosen from the question.
+6. **Sample data that makes sense** for the domain, including the ugly cases.
+7. **Complete states**: loading, empty, error, stale data, no access.
+8. **Redesign in order**: audit, then 9 stages (spacing, color, icons, copy, type, layout, detail, moments, motion).
+9. **9 reference images** inside the skill, each with a note on what to take and what to leave.
 
-## Isi repo
+## Repo contents
 
 ```
 dashboard-design-skill/
 ├── README.md
 ├── LICENSE                      # CC BY 4.0
-├── NOTICE.md                    # atribusi unslop dan catatan gambar referensi
+├── NOTICE.md                    # unslop attribution and reference image notes
 ├── examples/
-│   └── prompts.md               # prompt untuk mengetes skill
-└── dashboard-design/            # <- folder skill-nya
-    ├── SKILL.md                 # instruksi utama
+│   └── prompts.md               # prompts to test the skill
+└── dashboard-design/            # <- the skill folder
+    ├── SKILL.md                 # main instructions
     ├── references/
-    │   ├── refs.md              # catatan 9 gambar referensi
-    │   ├── refs/*.webp          # gambar referensi
-    │   ├── anti-slop.md         # katalog tanda "buatan AI" dan alternatifnya
-    │   ├── tokens.md            # spasi, ramp netral, aksen, tipe, radius, motion
-    │   ├── moments-and-objects.md # momen, objek dari kode, bentuk mengikuti data
-    │   ├── controls.md          # tombol, grup gabungan, filter, tabel, navigasi
-    │   ├── chart-selection.md   # pertanyaan -> jenis grafik, aturan grafik
-    │   ├── layout-principles.md # grid, focal point, white space, alur mata, tension, arah
-    │   ├── layout-and-density.md# layout per tipe dashboard, responsif
-    │   ├── states-and-copy.md   # state kosong/error/basi, tulisan UI
-    │   └── review-checklist.md  # daftar audit dan format laporan
+    │   ├── refs.md              # notes on the 9 reference images
+    │   ├── refs/*.webp          # reference images
+    │   ├── anti-slop.md         # catalog of "AI-made" tells and alternatives
+    │   ├── tokens.md            # spacing, neutral ramp, accent, type, radius, motion
+    │   ├── moments-and-objects.md # moments, objects from code, shape follows data
+    │   ├── controls.md          # buttons, grouped controls, filters, tables, navigation
+    │   ├── chart-selection.md   # question -> chart type, chart rules
+    │   ├── layout-principles.md # grid, focal point, white space, eye flow, tension, direction
+    │   ├── layout-and-density.md# layout per dashboard type, responsive
+    │   ├── states-and-copy.md   # empty/error/stale states, UI writing
+    │   └── review-checklist.md  # audit list and report format
     └── assets/
-        └── tokens.css           # token desain awal (dark graphite default, light tersedia)
+        └── tokens.css           # starter design tokens (dark graphite default, light available)
 ```
 
-## Cara pasang
+## How to install
 
 **Claude Code**
 
 ```bash
-# untuk semua proyek
+# for all projects
 cp -r dashboard-design ~/.claude/skills/
 
-# atau hanya satu proyek
+# or one project only
 mkdir -p .claude/skills && cp -r dashboard-design .claude/skills/
 ```
 
-**Claude.ai / aplikasi Claude**
+**Claude.ai / Claude app**
 
-Unggah `dashboard-design.skill` (atau zip folder `dashboard-design`, dengan `SKILL.md` di dalam folder itu) lewat pengaturan Skills. Menu persisnya bisa berbeda tergantung versi aplikasi dan kebijakan organisasi.
+Upload `dashboard-design.skill` (or a zip of the `dashboard-design` folder, with `SKILL.md` inside that folder) through the Skills settings. The exact menu can differ by app version and organization policy.
 
 ```bash
 zip -r dashboard-design.zip dashboard-design
 ```
 
-## Cara pakai
+## How to use it
 
-Tidak perlu memanggil nama skill. Minta saja seperti biasa:
+You do not need to call the skill by name. Just ask as usual:
 
-- "Bikin dashboard monitoring untuk klinik gigi 3 cabang."
-- "Dashboard ini kelihatan generik, tolong unslop."
-- "Audit UI dashboard ini dan urutkan perbaikannya."
+- "Build a monitoring dashboard for a dental clinic with 3 branches."
+- "This dashboard looks generic, please unslop it."
+- "Audit this dashboard UI and order the fixes."
 
-Lebih banyak contoh ada di `examples/prompts.md`.
+More examples are in `examples/prompts.md`.
 
-Agar hasil lebih tajam, sebutkan bisnis atau sistemnya, siapa yang memakai dan di perangkat apa, pertanyaan terpenting yang harus terjawab, dan stack yang dipakai. Kalau tidak disebut, Claude menulis asumsi di awal jawaban.
+For sharper results, say what the business or system is, who uses it and on which device, the most important question it must answer, and the stack you use. If you leave these out, Claude writes its assumptions at the start of the answer.
 
-## Selera bawaan dari gambar referensi
+## Built-in taste from the reference images
 
-Kalau brief tidak menentukan tampilan, skill condong ke: permukaan dark graphite dengan hairline, satu aksen, tile kompak dengan ukuran beragam, objek yang dirender atau diilustrasikan sebagai momen, dan metadata yang tenang (hitungan, timestamp, keycap). Tema terang tetap didukung. Ubah kecenderungan ini di `SKILL.md` bagian "Color rules" dan `references/refs.md`.
+If the brief does not set the look, the skill leans toward: dark graphite surfaces with hairlines, one accent, compact tiles in varied sizes, objects rendered or illustrated as moments, and quiet metadata (counts, timestamps, keycaps). The light theme is still supported. Change this lean in the "Color rules" section of `SKILL.md` and in `references/refs.md`.
 
-## Font
+## Fonts
 
-Font bawaan adalah **Geist** (dan **Geist Mono** untuk ID, log, timestamp) dari Google Fonts, dipasang lewat CSS variable `--font-ui` dan `--font-mono` di `assets/tokens.css`. Kalau proyekmu punya font brand sendiri, skill akan memakainya.
+The default font is **Geist** (and **Geist Mono** for IDs, logs, and timestamps) from Google Fonts, set through the CSS variables `--font-ui` and `--font-mono` in `assets/tokens.css`. If your project has its own brand font, the skill uses that.
 
-## Menyesuaikan
+## Customizing
 
-- **Gaya sendiri**: ubah `assets/tokens.css` dan `references/tokens.md`.
-- **Gambar referensi**: ganti isi `references/refs/` dan perbarui `references/refs.md`. Lihat catatan hak cipta di bawah.
-- **Domain tertentu**: tambahkan file di `references/` (misalnya `healthcare.md`, `logistics.md`) berisi metrik, istilah, dan pola lazim, lalu tautkan dari bagian "Reference files" di `SKILL.md`.
-- **Bahasa**: instruksi ditulis dalam bahasa Inggris karena paling andal untuk model; Claude membalas dengan bahasa pengguna.
+- **Your own style**: change `assets/tokens.css` and `references/tokens.md`.
+- **Reference images**: replace the files in `references/refs/` and update `references/refs.md`. See the copyright note below.
+- **A specific domain**: add a file in `references/` (for example `healthcare.md`, `logistics.md`) with common metrics, terms, and patterns, then link it from the "Reference files" section of `SKILL.md`.
+- **Language**: the instructions are written in English because that is the most reliable for models; Claude replies in the user's language.
 
-## Lisensi dan atribusi
+## License and attribution
 
-Repo ini mengadaptasi ide dan nilai dari [unslop](https://github.com/heydamir/unslop) oleh Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0, sehingga repo ini juga memakai **CC BY 4.0**. Pertahankan kredit itu di salinan dan adaptasi. Detail di `NOTICE.md`.
+This repo adapts ideas and values from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0, so this repo also uses **CC BY 4.0**. Keep that credit in copies and adaptations. Details are in `NOTICE.md`.
 
-**Gambar di `references/refs/` adalah karya desainer lain** dan tidak tercakup lisensi repo. Sebelum repo dibuat publik, ganti dengan gambar milikmu sendiri atau yang sudah berizin, atau cantumkan kredit dan minta izin pembuatnya.
+**The images in `references/refs/` are other designers' work** and are not covered by the repo license. Before you make the repo public, replace them with your own or properly licensed images, or credit the creators and ask for permission.
