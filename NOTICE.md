@@ -12,8 +12,4 @@ Changes made: rewritten and reorganized for dashboards and admin panels; added c
 
 ## Reference images
 
-The nine images in `dashboard-design/references/refs/` are mock screens made for this repository. They contain invented data, fictional products and fictional people. They were drawn from scratch for this skill (layout and markup, then a screenshot), so they carry no third-party design work and no third-party license. They ship under the same CC BY 4.0 license as the rest of the repository.
-
-Some of them hold a deliberate flaw (a glow backdrop, glass panels, a gradient chart, a "Welcome Back" greeting, a zero-padded count). `dashboard-design/references/refs.md` marks each one as something to leave out.
-
-If you replace a screen with a real product screenshot, record its source and its license next to the file. A real screenshot keeps its own rights and is not covered by this repository's license.
+The images in `dashboard-design/references/refs/` are third-party design work supplied by the repository owner as visual references. Their authors are not identified here and they are not covered by this repository's license. Before publishing the repository, replace them with images you own or have permission to share, or add credit and obtain permission.

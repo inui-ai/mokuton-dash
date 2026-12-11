@@ -2,6 +2,14 @@
 
 Is Agent skill that helps you build, rework, and critique dashboard UI so it looks designed on purpose, not like AI template output.
 
+## Preview
+
+A cold-chain monitoring dashboard, in dark and light theme.
+
+| Dark | Light |
+|---|---|
+| ![Cold-chain dashboard, dark theme](docs/preview-dark.webp) | ![Cold-chain dashboard, light theme](docs/preview-light.webp) |
+
 ## The problem it solves
 
 AI-built dashboards all look the same: four equal stat cards at the top, an area chart with a gradient and glow, a three-slice donut, a "Dashboard / Analytics / Reports / Settings" sidebar, sample data like "John Doe" with round numbers, and a "Welcome back 👋" greeting. Tidy, but it does not help anyone make a decision.
@@ -27,6 +35,9 @@ dashboard-design-skill/
 ├── NOTICE.md                    # unslop attribution and reference image notes
 ├── examples/
 │   └── prompts.md               # prompts to test the skill
+├── docs/
+│   ├── preview-dark.webp        # README preview, dark theme
+│   └── preview-light.webp       # README preview, light theme
 └── dashboard-design/            # <- the skill folder
     ├── SKILL.md                 # main instructions
     ├── references/
@@ -96,4 +107,4 @@ The default font is **Geist** (and **Geist Mono** for IDs, logs, and timestamps)
 
 This repo adapts ideas and values from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0, so this repo also uses **CC BY 4.0**. Keep that credit in copies and adaptations. Details are in `NOTICE.md`.
 
-**The screens in `references/refs/`** are mock screens made for this repo, with invented data and fictional products. They ship under the repo license (CC BY 4.0). If you swap in a real screenshot, record its source and its license beside the file, because it keeps its own rights.
+**The images are not covered by this license.** The screens in `references/refs/` and in `docs/` are visual references from other designers, and their authors are not identified here. Before you keep the repo public, replace them with images you own or have permission to share, or add credit and ask for permission.

@@ -1,2 +1,5 @@
 # Freebuff Desktop internals (per-project chat index)
 .freebuff/
+
+# Files attached in the chat
+.cloud-attachments/

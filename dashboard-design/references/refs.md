@@ -12,7 +12,7 @@ The references share a taste, which is the default when the brief leaves the loo
 
 Some references also contain the tells this skill removes (glow backdrops, glass, gradient text, "Welcome Back"). Each entry below says what to take and what to leave. Do not copy a reference wholesale.
 
-These nine screens are mock screens made for this skill: the data is invented, the products are fictional, and the images ship under this repo's CC BY 4.0 license. A few of them keep a deliberate flaw so the notes can point at it. If you swap in a real screenshot later, note its source and its license beside it, because it keeps its own rights.
+These images are third-party work. If you publish this repo, replace them with images you own or have permission to use, or add credit for the authors.
 
 ## Contents
 1. 01 Bank, glass cards
@@ -61,14 +61,14 @@ A game dashboard: top HUD with level, timers and currencies, an icon rail, a pro
 
 Take
 - The vocabulary and objects of the world (bait, traps, creatures) instead of generic admin labels.
-- One illustrated creature per card is the moment; everything else stays quiet.
+- The creature illustration bleeding off the card edge is the moment; everything else is quiet.
 - State by dimming: an uncaught entry is muted, a caught one is full strength.
 - Reward chips (+1 MTH, +56 COIN) as small data tokens; one cyan accent for the primary action.
 - Underline tabs for sections of one object.
 
 Leave
-- The icon-only rail. It looks calm, but with no labels or tooltips it costs discoverability; keep labels on hover at least.
-- A HUD of timers and currencies that competes with the page title. Keep it one line and muted.
+- Tabs and labels with very low contrast, HUD text around 9 to 10px, and the blurred busy scene behind the content.
+- An icon-only rail with no labels or tooltips.
 
 ## 4. `refs/04-knowledge-base-folders.webp`
 
@@ -81,9 +81,9 @@ Take
 - Neutral graphite chrome with the colored objects confined to the cards.
 
 Leave
-- Four equal folder cards. When one folder leads, give it a wider cell; equal cells say the four are equal.
-- A colored marker on every tree row. Keep the hue on the space, not on everything inside it.
+- A different bright folder color on every tree row, which turns the sidebar into confetti.
 - File names truncated so the extension is lost (`.pc`, `.xl`); truncate the middle, keep the extension.
+- A placeholder workspace name like "Acme".
 
 ## 5. `refs/05-widget-sheet.webp`
 
@@ -152,7 +152,8 @@ Take
 
 Leave
 - Three equal tiles in a row is still the template shape; vary widths or merge the stats into a strip when they are not equally important.
-- Zero-padded `09` next to `36` and `3`: one number format per column.
+- Zero-padded `09` next to `36` and `3`: one number format.
+- Monospace on every small label and table header. Use it for IDs and timestamps, not for everything.
 
 ## 10. Which reference for which job
 
