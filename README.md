@@ -1,6 +1,6 @@
 # Mokuton-dash
 
-Is Agent skill that helps you build, rework, and critique dashboard UI so it looks designed on purpose, not like AI template output.
+An agent skill that helps you build, rework, and critique dashboard UI so it looks designed on purpose.
 
 ## Preview
 
@@ -9,6 +9,8 @@ A cold-chain monitoring dashboard, in dark and light theme.
 | Dark | Light |
 |---|---|
 | ![Cold-chain dashboard, dark theme](docs/preview-dark.webp) | ![Cold-chain dashboard, light theme](docs/preview-light.webp) |
+
+The cold-chain screen is a reference image supplied by the repository owner. It is not covered by this repo's license.
 
 ## The problem it solves
 
@@ -99,12 +101,10 @@ The default font is **Geist** (and **Geist Mono** for IDs, logs, and timestamps)
 ## Customizing
 
 - **Your own style**: change `assets/tokens.css` and `references/tokens.md`.
-- **Reference images**: replace the files in `references/refs/` and update `references/refs.md`. See the copyright note below.
+- **Reference images**: replace the files in `references/refs/` and update `references/refs.md`. See `NOTICE.md` for their source and license.
 - **A specific domain**: add a file in `references/` (for example `healthcare.md`, `logistics.md`) with common metrics, terms, and patterns, then link it from the "Reference files" section of `SKILL.md`.
 - **Language**: the instructions are written in English because that is the most reliable for models; Claude replies in the user's language.
 
 ## License and attribution
 
 This repo adapts ideas and values from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0, so this repo also uses **CC BY 4.0**. Keep that credit in copies and adaptations. Details are in `NOTICE.md`.
-
-**The images are not covered by this license.** The screens in `references/refs/` and in `docs/` are visual references from other designers, and their authors are not identified here. Before you keep the repo public, replace them with images you own or have permission to share, or add credit and ask for permission.
